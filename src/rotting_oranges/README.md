@@ -27,12 +27,10 @@ Minute 0      Minute 1      Minute 2      Minute 3
 0 1 1 2       0 1 2 2       0 2 2 2       0 2 2 2
 ```
 
-| Minute | Queue (frontier) | Fresh left ("freshCount") |
-|---|---|---|
-| 0 | (0,0), (2,3) | 7 |
-| 1 | (1,0), (0,1), (2,2) | 4 |
-| 2 | (1,1), (0,2), (2,1) | 1 |
-| 3 | (0,3) | 0 |
+- Minute 0: queue = (0,0), (2,3), "freshCount" = 7.
+- Minute 1: queue = (1,0), (0,1), (2,2), "freshCount" = 4.
+- Minute 2: queue = (1,1), (0,2), (2,1), "freshCount" = 1.
+- Minute 3: queue = (0,3), "freshCount" = 0.
 
 1) Go through the grid. There are two rotten oranges, (0,0) and (2,3), so both go into the queue. "freshCount" = 7.
 2) Minute 1: "levelSize" is 2. From (0,0) we rot (1,0) and (0,1). From (2,3) we rot (2,2). "freshCount" = 4.
@@ -52,14 +50,12 @@ The auxiliary space complexity is O(m * n), because in the worst case the queue 
 
 ## 7. Edge Cases and Tests
 
-| Case | Grid | Expected | My result |
-|---|---|---|---|
-| Normal example | [[2,1,1,1],[1,1,0,0],[0,1,1,2]] | 3 | 3 |
-| No fresh oranges | [[0,2]] | 0 | 0 |
-| Empty cell only | [[0]] | 0 | 0 |
-| Unreachable fresh orange | [[2,1,1],[0,1,1],[1,0,1]] | -1 | -1 |
-| No rotten oranges | [[1]] | -1 | -1 |
-| Several rotten oranges | [[2,1,1,1,2]] | 2 | 2 |
+1) Normal example: [[2,1,1,1],[1,1,0,0],[0,1,1,2]]. Expected 3, my result is 3.
+2) No fresh oranges: [[0,2]]. Expected 0, my result is 0.
+3) Empty cell only: [[0]]. Expected 0, my result is 0.
+4) Unreachable fresh orange: [[2,1,1],[0,1,1],[1,0,1]]. Expected -1, my result is -1.
+5) No rotten oranges: [[1]]. Expected -1, my result is -1.
+6) Several rotten oranges: [[2,1,1,1,2]]. Expected 2, my result is 2.
 
 ## 8. Evidence and Video
 I have saved them in the rotting_oranges folder, not here.

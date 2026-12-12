@@ -28,13 +28,13 @@ graph LR
     2 --> 3
 ```
 
-| Step | Course taken | inDegree [0,1,2,3] | Queue | takenCount |
-|---|---|---|---|---|
-| Start | - | [0,1,1,2] | [0] | 0 |
-| 1 | 0 | [0,0,0,2] | [1,2] | 1 |
-| 2 | 1 | [0,0,0,1] | [2] | 2 |
-| 3 | 2 | [0,0,0,0] | [3] | 3 |
-| 4 | 3 | [0,0,0,0] | [] | 4 |
+The inDegree array is for courses [0,1,2,3].
+
+- Start. inDegree = [0,1,1,2], queue = [0], "takenCount" = 0.
+- Step 1: take course 0. inDegree = [0,0,0,2], queue = [1,2], "takenCount" = 1.
+- Step 2: take course 1. inDegree = [0,0,0,1], queue = [2], "takenCount" = 2.
+- Step 3: take course 2. inDegree = [0,0,0,0], queue = [3], "takenCount" = 3.
+- Step 4: take course 3. inDegree = [0,0,0,0], queue = [], "takenCount" = 4.
 
 "takenCount" is 4 and "numCourses" is 4, so we return true. End.
 
@@ -49,10 +49,10 @@ graph LR
     3 --> 1
 ```
 
-| Step | Course taken | inDegree [0,1,2,3] | Queue | takenCount |
-|---|---|---|---|---|
-| Start | - | [0,2,1,1] | [0] | 0 |
-| 1 | 0 | [0,1,1,1] | [] | 1 |
+The inDegree array is for courses [0,1,2,3].
+
+- Start. inDegree = [0,2,1,1], queue = [0], "takenCount" = 0.
+- Step 1: take course 0. inDegree = [0,1,1,1], queue = [], "takenCount" = 1.
 
 1) Only course 0 has in-degree 0, so we take it.
 2) Course 1 goes from 2 to 1. It is not 0, because it still waits for course 3.
@@ -73,12 +73,10 @@ The auxiliary space complexity is also O(V + E), because the adjacency list stor
 
 ## 7. Edge Cases and Tests
 
-| Case | numCourses, prerequisites | Expected | My result |
-|---|---|---|---|
-| Acyclic | 4, [[1,0],[2,0],[3,1],[3,2]] | true | true |
-| Cycle after a normal course | 4, [[1,0],[2,1],[3,2],[1,3]] | false | false |
-| Two courses need each other | 2, [[1,0],[0,1]] | false | false |
-| No prerequisites | 3, [] | true | true |
+1) Acyclic: 4, [[1,0],[2,0],[3,1],[3,2]]. Expected true, my result is true.
+2) Cycle after a normal course: 4, [[1,0],[2,1],[3,2],[1,3]]. Expected false, my result is false.
+3) Two courses need each other: 2, [[1,0],[0,1]]. Expected false, my result is false.
+4) No prerequisites: 3, []. Expected true, my result is true.
 
 ## 8. Evidence and Video
 I have saved them in the course_schedule folder, not here.

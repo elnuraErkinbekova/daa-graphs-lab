@@ -64,13 +64,11 @@ The auxiliary space complexity is O(m * n) in the worst case. I don't create a v
 
 ## 7. Edge Cases and Tests
 
-| Case | Grid (rows) | Expected | My result |
-|---|---|---|---|
-| Multiple islands | 1100, 1001, 0011, 0100 | 3 | 3 |
-| All water | 000, 000 | 0 | 0 |
-| Single large island | 111, 111 | 1 | 1 |
-| Only diagonal land | 10, 01 | 2 | 2 |
-| One land cell | 1 | 1 | 1 |
+1) Multiple islands: rows 1100, 1001, 0011, 0100. Expected 3, my result is 3.
+2) All water: rows 000, 000. Expected 0, my result is 0.
+3) Single large island: rows 111, 111. Expected 1, my result is 1.
+4) Only diagonal land: rows 10, 01. Expected 2, my result is 2.
+5) One land cell: rows 1. Expected 1, my result is 1.
 
 
 ## 8. Evidence and Video
